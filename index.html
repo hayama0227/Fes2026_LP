@@ -1,0 +1,684 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>STech I Music Fes 2026 ~ISOLDE冬の陣~ | 当日案内</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans JP -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;700;900&family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        fesDark: '#0a0f1d',
+                        fesBlue: '#1e3a8a',
+                        fesIce: '#38bdf8',
+                        fesFire: '#f97316',
+                        fesGold: '#fbbf24',
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* リーフレット画像と同じ夜空・イルミネーション・氷と炎の背景 */
+        body {
+            background-color: #050a18;
+            background-image: 
+                radial-gradient(circle at 50% 0%, rgba(14, 165, 233, 0.35) 0%, transparent 50%),
+                radial-gradient(circle at 90% 15%, rgba(251, 191, 36, 0.25) 0%, transparent 45%),
+                radial-gradient(circle at 10% 35%, rgba(56, 189, 248, 0.22) 0%, transparent 45%),
+                radial-gradient(circle at 85% 65%, rgba(239, 68, 68, 0.32) 0%, transparent 50%),
+                radial-gradient(circle at 15% 80%, rgba(168, 85, 247, 0.28) 0%, transparent 50%),
+                linear-gradient(180deg, #071330 0%, #091534 45%, #1a0b1c 78%, #2e0a12 100%);
+            background-attachment: fixed;
+            color: #f8fafc;
+            /* スマホでの横スクロール防止とタップ操作の最適化 */
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        /* タイトルのメタリック・氷グラデーション風テキスト */
+        .title-gradient {
+            background: linear-gradient(180deg, #ffffff 0%, #e0f2fe 45%, #38bdf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 2px 10px rgba(56, 189, 248, 0.65));
+        }
+
+        .subtitle-gradient {
+            background: linear-gradient(90deg, #fde047, #f97316, #fde047);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* カードのグラスモーフィズム効果（背景の輝きが透けるように調整） */
+        .glass-card {
+            background: rgba(15, 23, 42, 0.76);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(186, 230, 253, 0.22);
+        }
+
+        /* スムーススクロール */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* 横スクロールバー非表示（クイックナビ用） */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        /* イラストのちょっとした浮遊・揺れアニメーション */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: floatSlow 3.5s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col justify-between selection:bg-fesIce selection:text-slate-900 relative">
+
+    <!-- リーフレット風の背景エフェクト（雪の結晶・ゴールドイルミネーション・炎・観客シルエット） -->
+    <canvas id="fes-bg-canvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- ヘッダー / ヒーローセクション（スマホ画面にすっきり収まるコンパクト設計） -->
+    <header class="relative z-10 pt-7 pb-6 px-4 text-center overflow-hidden border-b border-sky-400/20">
+        <!-- 装飾用アイコン -->
+        <div class="text-fesIce/50 text-lg mb-1.5 flex justify-center gap-5">
+            <i class="fa-regular fa-snowflake animate-pulse"></i>
+            <i class="fa-solid fa-music text-fesGold/70"></i>
+            <i class="fa-regular fa-snowflake animate-pulse"></i>
+        </div>
+
+        <p class="text-[11px] font-bold tracking-widest text-fesIce uppercase mb-1">
+            LIVE EVENT OFFICIAL GUIDE
+        </p>
+        <h1 class="text-2xl sm:text-4xl font-black tracking-tight title-gradient leading-tight mb-0.5">
+            STech I Music Fes 2026
+        </h1>
+        <h2 class="text-xl sm:text-2xl font-extrabold title-gradient mb-4">
+            〜ISOLDE冬の陣〜
+        </h2>
+
+        <!-- 日時・会場バッジ（スマホで縦並びでも見やすい） -->
+        <div class="inline-flex flex-col items-center gap-1.5 bg-slate-900/90 border border-fesIce/30 rounded-2xl px-4 py-2.5 shadow-lg w-full max-w-sm">
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
+                <i class="fa-regular fa-calendar-check text-fesIce"></i>
+                <span>2026年12月13日(日)<br>開場12:00～ 開演12:30〜15:30</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs sm:text-sm font-bold text-white">
+                <i class="fa-solid fa-location-dot text-fesFire"></i>
+                <span><a href="https://www.google.com/maps/place/%E3%82%A4%E3%82%BE%E3%83%AB%E3%83%87+(ISOLDE)/@35.6919948,139.7707302,17z/data=!3m1!4b1!4m6!3m5!1s0x60188eaa71aaf95d:0x350de90c3c54697!8m2!3d35.6919948!4d139.7733051!16s%2Fg%2F1tfk4fg1?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener noreferrer">＠ 神田ISOLDE <br>東京都千代田区神田紺屋町２０−１ 神保ビル B１F(GoogleMAP)</a></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- スマホ用スティッキー（固定）クイックジャンプバー -->
+    <nav class="sticky top-0 z-30 bg-slate-950/85 backdrop-blur-md border-b border-sky-400/20 px-3 py-2">
+        <div class="max-w-lg mx-auto flex items-center gap-1.5 overflow-x-auto no-scrollbar text-xs font-bold">
+            <a href="#band-1" class="shrink-0 bg-slate-800/90 hover:bg-slate-700 active:bg-fesIce active:text-slate-950 text-slate-200 px-3 py-1.5 rounded-full border border-slate-700 transition">
+                12:30 姫ビール
+            </a>
+            <a href="#band-2" class="shrink-0 bg-slate-800/90 hover:bg-slate-700 active:bg-rose-400 active:text-slate-950 text-slate-200 px-3 py-1.5 rounded-full border border-slate-700 transition">
+                13:00 きのこ事変
+            </a>
+            <a href="#band-3" class="shrink-0 bg-slate-800/90 hover:bg-slate-700 active:bg-amber-400 active:text-slate-950 text-slate-200 px-3 py-1.5 rounded-full border border-slate-700 transition">
+                13:30 勝手に先駆者
+            </a>
+            <a href="#band-4" class="shrink-0 bg-slate-800/90 hover:bg-slate-700 active:bg-fesFire active:text-slate-950 text-slate-200 px-3 py-1.5 rounded-full border border-slate-700 transition">
+                14:00 S.H.I.I.N
+            </a>
+            <a href="#band-5" class="shrink-0 bg-slate-800/90 hover:bg-slate-700 active:bg-purple-400 active:text-slate-950 text-slate-200 px-3 py-1.5 rounded-full border border-slate-700 transition">
+                14:30 プラスアルファ
+            </a>
+        </div>
+    </nav>
+
+    <!-- メインコンテンツ（スマホで最も読みやすい max-w-lg に最適化） -->
+    <main class="relative z-10 max-w-lg w-full mx-auto px-3.5 py-6 space-y-8 flex-grow">
+
+        <!-- 1. 来場のお礼メッセージ -->
+        <section class="glass-card rounded-2xl p-5 shadow-xl relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1.5 h-full bg-gradient-to-b from-fesIce to-fesFire"></div>
+            <h3 class="text-base sm:text-lg font-bold text-white mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-heart text-fesFire"></i>
+                <span>ご来場ありがとうございます！</span>
+            </h3>
+            <p class="text-slate-300 text-xs sm:text-sm leading-relaxed">
+                本日は「<strong class="text-white">STech I Music Fes 2026 〜ISOLDE冬の陣〜</strong>」にお越しいただき、誠にありがとうございます！<br>
+                寒い冬を吹き飛ばすような熱いステージをお届けするため、全6バンドが全力で準備してまいりました。ドリンク片手に、ぜひ最後まで手拍子や歓声で一緒に盛り上がりましょう！
+            </p>
+        </section>
+
+        <!-- 2. タイムスケジュール & 出演バンド詳細（スマホ向け1カラム縦積みタイムライン） -->
+        <section>
+            <div class="flex items-center justify-between mb-4 px-1">
+                <h3 class="text-lg sm:text-xl font-black text-white flex items-center gap-2">
+                    <i class="fa-solid fa-clock text-fesIce"></i>
+                    <span>TIME SCHEDULE</span>
+                </h3>
+                <span class="text-[11px] bg-slate-800 text-slate-300 px-2.5 py-1 rounded-full border border-slate-700 font-medium">
+                    各バンド 30分ステージ
+                </span>
+            </div>
+
+            <!-- 左端に一本軸を通したモバイル最適化タイムライン -->
+            <div class="space-y-5 relative pl-7 before:content-[''] before:absolute before:left-[11px] before:top-3 before:bottom-3 before:w-0.5 before:bg-gradient-to-b before:from-fesIce before:via-fesGold before:to-fesFire">
+
+                <!-- BAND 1 -->
+                <div id="band-1" class="relative scroll-mt-14">
+                    <!-- タイムラインバッジ -->
+                    <div class="absolute -left-7 top-1 flex items-center justify-center w-6 h-6 rounded-full border-2 border-fesIce bg-slate-900 text-fesIce font-black text-xs shadow-[0_0_10px_rgba(56,189,248,0.6)] z-10">
+                        1
+                    </div>
+                    <!-- バンドカード -->
+                    <div class="glass-card rounded-2xl p-4 shadow-lg border-l-4 border-l-fesIce overflow-hidden">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                    <span class="inline-block bg-fesIce/20 text-fesIce border border-fesIce/40 text-xs font-extrabold px-2.5 py-0.5 rounded-md">
+                                        12:30 〜 13:00
+                                    </span>
+                                    <span class="text-[11px] font-bold text-fesGold"><i class="fa-solid fa-crown mr-1"></i>TOP BATTER</span>
+                                </div>
+                                <h4 class="text-lg font-black text-white leading-snug">
+                                    姫は今日も瓶ビールをぶん回す
+                                </h4>
+                            </div>
+                            <!-- イラスト1：Googleドライブ画像 -->
+                            <div class="shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-2xl bg-slate-900 border border-fesIce/40 overflow-hidden shadow-lg animate-float">
+                                <img src="https://drive.google.com/thumbnail?id=1GnGEglYg4xLRCWeQ2rTALarvvJEzuxJ7&sz=w1000" alt="姫は今日も瓶ビールをぶん回す" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/240x180/0c4a6e/38bdf8?text=Band+1';">
+                            </div>
+                        </div>
+                        
+                        <!-- メンバー -->
+                        <div class="mb-3 bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+                            <p class="text-[11px] font-bold text-slate-400 mb-1.5"><i class="fa-solid fa-users mr-1"></i>MEMBER (★=バンマス)</p>
+                            <div class="flex flex-wrap gap-1.5 text-xs">
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesIce">Vo</strong> 中﨑優花</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesIce">Key</strong> 川合恭史郎</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesIce">Gt</strong> 小山田速生</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesIce">Gt</strong> 二本柳陽人</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesIce">Ba</strong> 前川哲也</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-fesGold border border-fesGold/40"><strong>Dr</strong> ★竹内祐貴</span>
+                            </div>
+                        </div>
+
+                        <!-- セットリスト（原曲バンド名付き） -->
+                        <div>
+                            <p class="text-[11px] font-bold text-slate-400 mb-1.5"><i class="fa-solid fa-list-ol mr-1"></i>SET LIST</p>
+                            <ol class="text-xs sm:text-sm text-slate-100 space-y-1.5 pl-4 list-decimal marker:text-fesIce marker:font-bold">
+                                <li>私がオバさんになっても<span class="text-slate-400 text-xs">（森高千里）</span></li>
+                                <li>Plastic Love<span class="text-slate-400 text-xs">（竹内まりや）</span></li>
+                                <li>ダンシングヒーロー<span class="text-slate-400 text-xs">（荻野目洋子）</span></li>
+                                <li>M<span class="text-slate-400 text-xs">（プリンセス プリンセス）</span></li>
+                                <li>センチメンタルジャーニー<span class="text-slate-400 text-xs">（松本伊代）</span></li>
+                                <li>負けないで<span class="text-slate-400 text-xs">（ZARD）</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAND 2 -->
+                <div id="band-2" class="relative scroll-mt-14">
+                    <div class="absolute -left-7 top-1 flex items-center justify-center w-6 h-6 rounded-full border-2 border-rose-400 bg-slate-900 text-rose-400 font-black text-xs shadow-[0_0_10px_rgba(251,113,133,0.6)] z-10">
+                        2
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 shadow-lg border-l-4 border-l-rose-400 overflow-hidden">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <span class="inline-block bg-rose-500/20 text-rose-300 border border-rose-500/40 text-xs font-extrabold px-2.5 py-0.5 rounded-md">
+                                        13:00 〜 13:30
+                                    </span>
+                                </div>
+                                <h4 class="text-lg font-black text-white leading-snug">
+                                    きのこ事変
+                                </h4>
+                            </div>
+                            <!-- イラスト2：Googleドライブ画像 -->
+                            <div class="shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-2xl bg-slate-900 border border-rose-400/40 overflow-hidden shadow-lg animate-float" style="animation-delay: 0.4s;">
+                                <img src="https://drive.google.com/thumbnail?id=1KY-8jdNU-YKLq4ZxOQmCEB_6Heihk2ga&sz=w1000" alt="きのこ事変" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/240x180/881337/fda4af?text=Band+2';">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3 bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+                            <p class="text-[11px] font-bold text-slate-400 mb-1.5"><i class="fa-solid fa-users mr-1"></i>MEMBER (★=バンマス)</p>
+                            <div class="flex flex-wrap gap-1.5 text-xs">
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-rose-400">Vo</strong> 石川桃子</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-fesGold border border-fesGold/40"><strong>Gt</strong> ★境野真由美</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-rose-400">Ba</strong> 藤本陽向</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-rose-400">Dr</strong> 岡田遥河</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-rose-400">Key</strong> 黒岩彩</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-[11px] font-bold text-slate-400 mb-1.5"><i class="fa-solid fa-list-ol mr-1"></i>SET LIST</p>
+                            <ol class="text-xs sm:text-sm text-slate-100 space-y-1.5 pl-4 list-decimal marker:text-rose-400 marker:font-bold">
+                                <li>金木犀の夜<span class="text-slate-400 text-xs">（きのこ帝国）</span></li>
+                                <li>スカルプチャー<span class="text-slate-400 text-xs">（きのこ帝国）</span></li>
+                                <li>クロノスタシス<span class="text-slate-400 text-xs">（きのこ帝国）</span></li>
+                                <li>丸の内サディスティック<span class="text-slate-400 text-xs">（東京事変）</span></li>
+                                <li>キラーチューン<span class="text-slate-400 text-xs">（東京事変）</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAND 3 -->
+                <div id="band-3" class="relative scroll-mt-14">
+                    <div class="absolute -left-7 top-1 flex items-center justify-center w-6 h-6 rounded-full border-2 border-amber-400 bg-slate-900 text-amber-400 font-black text-xs shadow-[0_0_10px_rgba(251,191,36,0.6)] z-10">
+                        3
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 shadow-lg border-l-4 border-l-amber-400 overflow-hidden">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <div>
+                                <div class="flex items-center gap-2 mb-1.5">
+                                    <span class="inline-block bg-amber-500/20 text-amber-300 border border-amber-500/40 text-xs font-extrabold px-2.5 py-0.5 rounded-md">
+                                        13:30 〜 14:00
+                                    </span>
+                                </div>
+                                <h4 class="text-lg font-black text-white leading-snug">
+                                    勝手に先駆者
+                                </h4>
+                            </div>
+                            <!-- イラスト3：Googleドライブ画像 -->
+                            <div class="shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-2xl bg-slate-900 border border-amber-400/40 overflow-hidden shadow-lg animate-float" style="animation-delay: 0.8s;">
+                                <img src="https://drive.google.com/thumbnail?id=1uUuZ7vSOg_UKWPdVXL2A5R5nLr-W1Ht2&sz=w1000" alt="勝手に先駆者" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/240x180/78350f/fcd34d?text=Band+3';">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3 bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+                            <p class="text-[11px] font-bold text-slate-400 mb-1.5"><i class="fa-solid fa-users mr-1"></i>MEMBER (★=バンマス)</p>
+                            <div class="flex flex-wrap gap-1.5 text-xs">
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-amber-400">Vo</strong> 後藤俊輔</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-fesGold border border-fesGold/40"><strong>Key</strong> ★田村智美</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-amber-400">Gt</strong> 小山恭生</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-amber-400">Gt</strong> 長谷川充</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-amber-400">Ba</strong> 真木吉人</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-amber-400">Dr</strong> 谷地陽奈</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-[11px] font-bold text-slate-400 mb-1.5"><i class="fa-solid fa-list-ol mr-1"></i>SET LIST</p>
+                            <ol class="text-xs sm:text-sm text-slate-100 space-y-1.5 pl-4 list-decimal marker:text-amber-400 marker:font-bold">
+                                <li>GLORIA<span class="text-slate-400 text-xs">（ZIGGY）</span></li>
+                                <li>イケナイ太陽<span class="text-slate-400 text-xs">（ORANGE RANGE）</span></li>
+                                <li>場違いハミングバード<span class="text-slate-400 text-xs">（UNISON SQUARE GARDEN）</span></li>
+                                <li>勝手にしやがれ<span class="text-slate-400 text-xs">（沢田研二）</span></li>
+                                <li>ええねん<span class="text-slate-400 text-xs">（ウルフルズ）</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAND 4 -->
+                <div id="band-4" class="relative scroll-mt-14">
+                    <div class="absolute -left-7 top-1 flex items-center justify-center w-6 h-6 rounded-full border-2 border-fesFire bg-slate-900 text-fesFire font-black text-xs shadow-[0_0_10px_rgba(249,115,22,0.7)] z-10">
+                        4
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 shadow-lg border-l-4 border-l-fesFire overflow-hidden">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                    <span class="inline-block bg-fesFire/20 text-orange-300 border border-fesFire/40 text-xs font-extrabold px-2.5 py-0.5 rounded-md">
+                                        14:00 〜 14:30
+                                    </span>
+                                    <span class="text-[11px] font-bold text-fesFire"><i class="fa-solid fa-fire mr-1"></i>HEAVY & LOUD</span>
+                                </div>
+                                <h4 class="text-lg font-black text-white tracking-wider leading-snug">
+                                    S.H.I.I.N
+                                </h4>
+                            </div>
+                            <!-- イラスト4：Googleドライブ画像 -->
+                            <div class="shrink-0 w-24 h-20 sm:w-28 sm:h-24 rounded-2xl bg-slate-900 border border-fesFire/40 overflow-hidden shadow-lg animate-float" style="animation-delay: 1.2s;">
+                                <img src="https://drive.google.com/thumbnail?id=1Zb9C7GKvTEF7F-CgsFBhcLc8b97QxpSR&sz=w1000" alt="S.H.I.I.N" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/240x180/7c2d12/fdba74?text=Band+4';">
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3 bg-slate-950/60 rounded-xl p-3 border border-slate-800/80">
+                            <p class="text-[11px] font-bold text-slate-400 mb-1.5"><i class="fa-solid fa-users mr-1"></i>MEMBER (★=バンマス)</p>
+                            <div class="flex flex-wrap gap-1.5 text-xs">
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-fesGold border border-fesGold/40"><strong>Vo</strong> ★岩﨑央</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesFire">Gt</strong> 一色正晴</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesFire">Gt</strong> 葉山知徳</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesFire">Ba</strong> 仲本幸介</span>
+                                <span class="bg-slate-800/90 px-2 py-1 rounded text-slate-200"><strong class="text-fesFire">Dr</strong> 白木成美</span>
+                            </div>
+                        </div>
+
+                        <div>
+                            <p class="text-[11px] font-bold text-slate-400 mb-1.5"><i class="fa-solid fa-list-ol mr-1"></i>SET LIST</p>
+                            <ol class="text-xs sm:text-sm text-slate-100 space-y-1.5 pl-4 list-decimal marker:text-fesFire marker:font-bold">
+                                <li>Smells Like Teen Spirit<span class="text-slate-400 text-xs">（Nirvana）</span></li>
+                                <li>The Trooper<span class="text-slate-400 text-xs">（Iron Maiden）</span></li>
+                                <li>Stay Gold<span class="text-slate-400 text-xs">（Hi-STANDARD）</span></li>
+                                <li>ROSIER<span class="text-slate-400 text-xs">（LUNA SEA）</span></li>
+                                <li>Enter Sandman<span class="text-slate-400 text-xs">（Metallica）</span></li>
+                            </ol>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- BAND 5 -->
+                <div id="band-5" class="relative scroll-mt-14">
+                    <div class="absolute -left-7 top-1 flex items-center justify-center w-6 h-6 rounded-full border-2 border-purple-400 bg-slate-900 text-purple-300 font-black text-xs shadow-[0_0_10px_rgba(192,132,252,0.7)] z-10">
+                        5
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 shadow-lg border-l-4 border-l-purple-400 overflow-hidden">
+                        <div class="flex items-start justify-between gap-3 mb-2">
+                            <div>
+                                <div class="flex flex-wrap items-center gap-1.5 mb-1.5">
+                                    <span class="inline-block bg-purple-500/20 text-purple-300 border border-purple-500/40 text-xs font-extrabold px-2.5 py-0.5 rounded-md">
+                                        14:30 〜 15:00
+                                    </span>
+                                    <span class="text-[11px] font-bold text-purple-300"><i class="fa-solid fa-star mr-1"></i>GRAND FINALE</span>
+                                </div>
+                                <h4 class="text-lg font-black text-white leading-snug">
+                                    プラスアルファバンド
+                                </h4>
+                            </div>
+                            <!-- イラスト5：Googleドライブ画像 -->
+                            <div class="shrink-0 w-28 h-20 sm:w-32 sm:h-24 rounded-2xl bg-slate-900 border border-purple-400/40 overflow-hidden shadow-lg animate-float" style="animation-delay: 1.6s;">
+                                <img src="https://drive.google.com/thumbnail?id=1J290-PcRfzwtp3-YDnhwUjb1_2C2H2w1&sz=w1000" alt="プラスアルファバンド" class="w-full h-full object-cover" onerror="this.onerror=null; this.src='https://placehold.co/280x180/581c87/d8b4fe?text=Band+5';">
+                            </div>
+                        </div>
+                        <p class="text-xs text-slate-300 mb-3">
+                            フィナーレを飾る特別編成！曲ごとにメンバーが入れ替わります。
+                        </p>
+
+                        <!-- 曲1ごとの構成 -->
+                        <div class="space-y-3">
+                            <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800">
+                                <div class="text-xs sm:text-sm font-bold text-purple-300 mb-2">
+                                    1. The Autumn Song<span class="text-slate-400 font-normal text-xs">（ELLEGARDEN）</span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 text-xs">
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Vo/Gt</strong> 二本柳</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Gt</strong> 岩﨑</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Ba</strong> 藤本</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Dr</strong> 岡田</span>
+                                </div>
+                            </div>
+
+                            <!-- 曲2ごとの構成 -->
+                            <div class="bg-slate-950/70 rounded-xl p-3 border border-slate-800">
+                                <div class="text-xs sm:text-sm font-bold text-purple-300 mb-2">
+                                    2. Livin' on a Prayer<span class="text-slate-400 font-normal text-xs">（BON JOVI）</span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 text-xs">
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Vo</strong> 真木</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Cho</strong> 岡田</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Gt</strong> 小山田</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Gt</strong> 葉山</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Ba</strong> 前川</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Key</strong> 田村</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">Dr</strong> 長谷川</span>
+                                    <span class="bg-slate-800/90 px-2 py-0.5 rounded text-slate-200"><strong class="text-purple-400">その他</strong> 石川</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CLOSING -->
+                <div class="relative">
+                    <div class="absolute -left-7 top-1 flex items-center justify-center w-6 h-6 rounded-full border-2 border-slate-500 bg-slate-900 text-slate-300 text-[10px] z-10">
+                        <i class="fa-solid fa-flag-checkered"></i>
+                    </div>
+                    <div class="glass-card rounded-2xl p-4 shadow-md border border-slate-700/60">
+                        <span class="inline-block bg-slate-700/70 text-slate-300 text-xs font-bold px-2.5 py-0.5 rounded-md mb-1">
+                            15:00 〜 15:30
+                        </span>
+                        <h4 class="text-base font-bold text-white">
+                            エンディング・歓談タイム
+                        </h4>
+                        <p class="text-xs text-slate-400 mt-1">
+                            集合写真撮影や出演メンバーとの歓談をお楽しみください！
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+            <p class="text-[11px] text-slate-400 text-right mt-3">
+                ※進行状況により、時間が多少前後する場合がございます。
+            </p>
+        </section>
+
+        <!-- 3. アンケート誘導セクション -->
+        <section id="survey" class="glass-card rounded-2xl p-5 sm:p-6 text-center border border-fesGold/30 shadow-[0_0_25px_rgba(251,191,36,0.12)] scroll-mt-14">
+            <div class="inline-flex items-center justify-center w-11 h-11 rounded-full bg-fesGold/20 text-fesGold text-lg mb-2.5">
+                <i class="fa-solid fa-clipboard-question"></i>
+            </div>
+            <h3 class="text-lg sm:text-xl font-black text-white mb-2">
+                来場者アンケートのお願い
+            </h3>
+            <p class="text-slate-300 text-xs sm:text-sm mx-auto mb-5 leading-relaxed">
+                今後のイベントをより良いものにするため、ぜひ皆様のご感想をお聞かせください！<br>
+                お気に入りのバンドや演奏への応援メッセージもお待ちしております（所要時間：約1分）。
+            </p>
+            
+            <!-- アンケートボタン -->
+            <a href="https://forms.cloud.microsoft/r/utGi1vmyQT" target="_blank" rel="noopener noreferrer" 
+               class="flex items-center justify-center gap-2 w-full bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-black text-base py-3.5 px-6 rounded-xl shadow-lg transform transition active:scale-95">
+                <span>アンケートに回答する</span>
+                <i class="fa-solid fa-arrow-up-right-from-square text-sm"></i>
+            </a>
+        </section>
+
+    </main>
+
+    <!-- フッター -->
+    <footer class="relative z-10 border-t border-rose-500/20 bg-slate-950/80 backdrop-blur-md py-5 px-4 text-center text-xs text-slate-400">
+        <p class="font-bold text-slate-200 mb-0.5">STech I Music Fes 2026 〜ISOLDE冬の陣〜</p>
+        <p>Venue: 神田ISOLDE | 2026.12.13 (Sun)</p>
+    </footer>
+
+    <!-- リーフレット背景再現用スクリプト（雪の結晶・イルミネーション・炎・観客シルエット） -->
+    <script>
+        (function() {
+            const canvas = document.getElementById('fes-bg-canvas');
+            const ctx = canvas.getContext('2d');
+            let width, height;
+            let snowflakes = [];
+            let bokehLights = [];
+            let embers = [];
+            let crowdHeads = [];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+                initElements();
+            }
+
+            // 雪の結晶を描画する関数
+            function drawSnowflake(x, y, radius, alpha, rotation) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotation);
+                ctx.strokeStyle = `rgba(186, 230, 253, ${alpha})`;
+                ctx.shadowColor = 'rgba(56, 189, 248, 0.8)';
+                ctx.shadowBlur = 8;
+                ctx.lineWidth = Math.max(1, radius * 0.08);
+
+                for (let i = 0; i < 6; i++) {
+                    ctx.beginPath();
+                    ctx.moveTo(0, 0);
+                    ctx.lineTo(0, -radius);
+                    // 枝
+                    ctx.moveTo(0, -radius * 0.55);
+                    ctx.lineTo(-radius * 0.25, -radius * 0.78);
+                    ctx.moveTo(0, -radius * 0.55);
+                    ctx.lineTo(radius * 0.25, -radius * 0.78);
+                    ctx.stroke();
+                    ctx.rotate(Math.PI / 3);
+                }
+                ctx.restore();
+            }
+
+            function initElements() {
+                // 大小の雪の結晶
+                const flakeCount = Math.min(26, Math.floor(width / 22));
+                snowflakes = Array.from({ length: flakeCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    radius: Math.random() * 16 + 7,
+                    speedY: Math.random() * 0.35 + 0.12,
+                    speedX: (Math.random() - 0.5) * 0.25,
+                    alpha: Math.random() * 0.35 + 0.15,
+                    rotation: Math.random() * Math.PI * 2,
+                    rotSpeed: (Math.random() - 0.5) * 0.005
+                }));
+
+                // 暖色系イルミネーション（玉ボケ・キラキラ）
+                const lightCount = Math.min(45, Math.floor(width / 12));
+                bokehLights = Array.from({ length: lightCount }, () => ({
+                    x: Math.random() * width,
+                    y: Math.random() * height * 0.75,
+                    r: Math.random() * 3.5 + 1.2,
+                    color: Math.random() > 0.35 ? '253, 186, 116' : '254, 240, 138',
+                    phase: Math.random() * Math.PI * 2,
+                    speed: Math.random() * 0.03 + 0.01
+                }));
+
+                // 下部から舞い上がる炎の火の粉
+                embers = Array.from({ length: 28 }, () => ({
+                    x: Math.random() * width,
+                    y: height * (0.55 + Math.random() * 0.45),
+                    r: Math.random() * 2.5 + 1,
+                    speedY: -(Math.random() * 0.7 + 0.3),
+                    speedX: (Math.random() - 0.5) * 0.5,
+                    alpha: Math.random() * 0.6 + 0.2
+                }));
+
+                // 最下部のライブ観客シルエットデータ
+                crowdHeads = [];
+                let cx = -10;
+                while (cx < width + 20) {
+                    const headR = Math.random() * 11 + 11;
+                    crowdHeads.push({
+                        x: cx,
+                        y: height - (Math.random() * 16 + 12),
+                        r: headR,
+                        hasRaisedArm: Math.random() > 0.48,
+                        armAngle: (Math.random() - 0.5) * 0.5,
+                        armSide: Math.random() > 0.5 ? 1 : -1,
+                        phase: Math.random() * Math.PI * 2
+                    });
+                    cx += headR * 1.45;
+                }
+            }
+
+            let tick = 0;
+            function animate() {
+                tick += 0.02;
+                ctx.clearRect(0, 0, width, height);
+
+                // 1. イルミネーションの輝き（左右上部に多め）
+                bokehLights.forEach(l => {
+                    const a = 0.25 + Math.sin(tick + l.phase) * 0.25;
+                    ctx.beginPath();
+                    ctx.arc(l.x, l.y, l.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(${l.color}, ${Math.max(0.05, a)})`;
+                    ctx.shadowColor = `rgba(${l.color}, 0.8)`;
+                    ctx.shadowBlur = 10;
+                    ctx.fill();
+                });
+                ctx.shadowBlur = 0;
+
+                // 2. 中盤〜下部の炎のオーラグラデーション
+                const fireGrad = ctx.createLinearGradient(0, height * 0.55, 0, height);
+                fireGrad.addColorStop(0, 'rgba(249, 115, 22, 0)');
+                fireGrad.addColorStop(0.55, 'rgba(234, 88, 12, 0.16)');
+                fireGrad.addColorStop(1, 'rgba(220, 38, 38, 0.34)');
+                ctx.fillStyle = fireGrad;
+                ctx.fillRect(0, height * 0.55, width, height * 0.45);
+
+                // 3. 火の粉パーティクル
+                embers.forEach(e => {
+                    e.y += e.speedY;
+                    e.x += e.speedX + Math.sin(tick + e.y * 0.02) * 0.2;
+                    if (e.y < height * 0.45) {
+                        e.y = height;
+                        e.x = Math.random() * width;
+                    }
+                    ctx.beginPath();
+                    ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+                    ctx.fillStyle = `rgba(251, 146, 60, ${e.alpha})`;
+                    ctx.fill();
+                });
+
+                // 4. 雪の結晶
+                snowflakes.forEach(f => {
+                    f.y += f.speedY;
+                    f.x += f.speedX;
+                    f.rotation += f.rotSpeed;
+                    if (f.y > height + 30) {
+                        f.y = -30;
+                        f.x = Math.random() * width;
+                    }
+                    drawSnowflake(f.x, f.y, f.radius, f.alpha, f.rotation);
+                });
+
+                // 5. 画面最下部のライブ観客シルエット（拳・手を挙げる演出）
+                ctx.fillStyle = 'rgba(7, 4, 14, 0.85)';
+                crowdHeads.forEach(p => {
+                    const bounce = Math.sin(tick * 2.2 + p.phase) * 2.5;
+                    const hy = p.y + bounce;
+
+                    // 頭と肩
+                    ctx.beginPath();
+                    ctx.arc(p.x, hy, p.r, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.ellipse(p.x, hy + p.r * 1.4, p.r * 1.5, p.r * 1.2, 0, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    // 挙げた腕
+                    if (p.hasRaisedArm) {
+                        ctx.save();
+                        ctx.translate(p.x + p.r * 0.7 * p.armSide, hy + 2);
+                        ctx.rotate(p.armAngle + Math.sin(tick * 2.5 + p.phase) * 0.08);
+                        ctx.fillRect(-3, -p.r * 2.3, 6, p.r * 2.3);
+                        ctx.beginPath();
+                        ctx.arc(0, -p.r * 2.3, 4.5, 0, Math.PI * 2);
+                        ctx.fill();
+                        ctx.restore();
+                    }
+                });
+
+                requestAnimationFrame(animate);
+            }
+
+            window.addEventListener('resize', resize);
+            window.addEventListener('load', () => {
+                resize();
+                animate();
+            });
+        })();
+    </script>
+
+</body>
+</html>
